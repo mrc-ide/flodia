@@ -58,10 +58,10 @@ get_ghibli <- function() {
   )
 }
 
-#'@title light palette
-#'@param col either an integer vector between 1 and 15 or a string of the
-#' following possible colour names: rd, or, oryl, yl, ylgn, gn, gnbu, bu, bupu,
-#'  pu, pupi, pi, gr
+#' @title light palette
+#' @param col either an integer vector between 1 and 15 or a string of the
+#' following possible colour names: rd, rdor, or, oryl, yl, ylgn, gn, gnbu, bu,
+#' bupu, pu, pugy, gy, gybr, br
 #'@export
 light_palette <- function(col) {
   gp <- get_ghibli()
@@ -73,13 +73,15 @@ light_palette <- function(col) {
                pu = gp$LaputaLight[5], pugy = gp$SpiritedLight[4],
                gy = "grey85", gybr = gp$TotoroLight[7],
                br = gp$KikiLight[7])
+  check_palette_args(palette = palette, col = col)
   palette[col]
 }
 
 #'@title mid palette
-#'@param col either an integer vector between 1 and 15 or a string of the
-#' following possible colour names: rd, or, oryl, yl, ylgn, gn, gnbu, bu, bupu,
-#'  pu, pupi, pi, gr
+#' @title light palette
+#' @param col either an integer vector between 1 and 15 or a string of the
+#' following possible colour names: rd, rdor, or, oryl, yl, ylgn, gn, gnbu, bu,
+#' bupu, pu, pugy, gy, gybr, br
 #'@export
 mid_palette <- function(col) {
   gp <- get_ghibli()
@@ -89,7 +91,8 @@ mid_palette <- function(col) {
                gn = gp$MarnieMedium2[6], gnbu = gp$PonyoMedium[3],
                bu = gp$YesterdayMedium[7], bupu = gp$LaputaMedium[4],
                pu = gp$LaputaMedium[5], pugy = gp$SpiritedMedium[4],
-               gy = "grey70", gybn = gp$TotoroMedium[7],
+               gy = "grey70", gybr = gp$TotoroMedium[7],
                br = gp$TotoroMedium[6])
+  check_palette_args(palette = palette, col = col)
   palette[col]
 }
