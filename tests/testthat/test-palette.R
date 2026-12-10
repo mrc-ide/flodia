@@ -1,3 +1,5 @@
+# tests to ensure palettes working and fail correctly
+
 test_that("light_palette() and mid_palette() return expected colours for valid names and indices", {
   # Single valid colour names
   expect_type(light_palette("rd"), "character")
