@@ -1,6 +1,6 @@
 Package: flodia
 Title: Flow Diagrams for Compartmental Models
-Version: 0.0.12
+Version: 0.0.13
 Authors@R: 
     c(person(given = "Lilith",
              family = "Whittles",

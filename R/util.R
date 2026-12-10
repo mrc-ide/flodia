@@ -77,3 +77,20 @@ check_flow_args <- function(to, from, length) {
 
   stopifnot("must specify two of `to`, `from`, and `length`" = args_exist)
 }
+
+check_palette_args <- function(palette, col) {
+  if (is.character(col)) {
+    bad <- setdiff(col, names(palette))
+    if (length(bad) > 0) {
+      stop("Unknown colour name(s): ", paste(bad, collapse = ", "), call. = FALSE)
+    }
+  } else if (is.numeric(col)) {
+    idx <- as.integer(col)
+    if (any(is.na(idx) | idx < 1L | idx > length(palette))) {
+      stop("Colour index must be between 1 and ", length(palette), ".", call. = FALSE)
+    }
+  } else {
+    stop("`col` must be a character vector of colour names or numeric indices.", call. = FALSE)
+  }
+  invisible(TRUE)
+}
